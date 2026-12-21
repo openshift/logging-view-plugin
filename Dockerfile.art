@@ -27,9 +27,10 @@ COPY cmd/ cmd/
 COPY pkg/ pkg/
 
 ENV GOEXPERIMENT=strictfipsruntime
+ENV GOFIPS140=certified
 ENV CGO_ENABLED=1
 
-RUN make build-backend BUILD_OPTS="-tags strictfipsruntime"
+RUN make build-backend BUILD_OPTS="-tags strictfipsruntime,no_openssl"
 
 FROM registry.ci.openshift.org/ocp/5.0:base-rhel9
 
